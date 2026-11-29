@@ -2,7 +2,6 @@
 import Layout from "../../../layouts/Base.astro";
 import Hero from "../../../components/Hero.astro";
 import AuthorCardRow from "../../../components/AuthorCardRow.astro";
-import Pagination from "../../../components/Pagination.astro";
 
 import { LOCALES } from "../../../i18n";
 import justoEscuderoMaeso from "../../../content/authors/justo-escudero-maeso.json";
@@ -10,7 +9,7 @@ import logiaAbierta from "../../../content/authors/logia-abierta.json";
 import pabloBricenoPeriz from "../../../content/authors/pablo-briceno-periz.json";
 import teoFaroPage from "../../../content/authors/teo-faro-page.json";
 
-export async function getStaticPaths({ paginate }) {
+export async function getStaticPaths() {
   const paths = [];
   const authorFiles = [
     { id: "justo-escudero-maeso", data: justoEscuderoMaeso },
@@ -44,15 +43,10 @@ export async function getStaticPaths({ paginate }) {
       })
       .sort((a, b) => a.name.localeCompare(b.name, lang));
 
-    const paginated = paginate(authors, {
-      pageSize: 6,
-
-      params: {
-        lang,
-      },
+    paths.push({
+      params: { lang },
+      props: { authors },
     });
-
-    paths.push(...paginated);
   }
 
   return paths;
@@ -60,9 +54,7 @@ export async function getStaticPaths({ paginate }) {
 
 const locale = Astro.params.lang;
 
-const { page } = Astro.props;
-
-const totalPages = Math.ceil(page.total / page.size);
+const { authors } = Astro.props;
 ---
 
 <Layout title="Autores">
@@ -72,15 +64,13 @@ const totalPages = Math.ceil(page.total / page.size);
     <div class="container">
       <ul class="grid gap-10 mb-10">
         {
-          page.data.map((post) => (
+          authors.map((post) => (
             <li class="border-b pb-10 last:border-b-0 last:pb-0">
               <AuthorCardRow {...post} />
             </li>
           ))
         }
       </ul>
-
-      {totalPages > 1 && <Pagination totalPages={totalPages} page={page} />}
     </div>
   </section>
 </Layout>
