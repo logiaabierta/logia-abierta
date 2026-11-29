@@ -5,20 +5,4 @@ export const LOCALES_SETTING = {
     label: "Español",
     lang: "es",
   },
-  en: {
-    label: "English",
-    lang: "en",
-  },
-  fr: {
-    label: "Français",
-    lang: "fr",
-  },
-  it: {
-    label: "Italiano",
-    lang: "it",
-  },
-  pt: {
-    label: "Português",
-    lang: "pt",
-  },
 };

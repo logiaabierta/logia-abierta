@@ -1,7 +1,6 @@
 ---
 import Logo from "./Logo.astro";
 import Socials from "./Socials.astro";
-import LangSwitcher from "./i18n/LangSwitcher.astro";
 import SearchBox from "./SearchBox.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { Icon } from "astro-icon/components";
@@ -38,9 +37,6 @@ const menuTitles = {
       <div class="hidden md:flex gap-4 items-center">
         &mdash;
         <Socials />
-      </div>
-      <div class="ml-auto md:ml-0">
-        <LangSwitcher locale={locale} />
       </div>
       <SearchBox />
       <ThemeToggle />

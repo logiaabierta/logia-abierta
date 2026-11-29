@@ -3,10 +3,6 @@ import { block, wrapper } from '@keystatic/core/content-components';
 
 const languageOptions = [
   { label: 'Español', value: 'es' },
-  { label: 'English', value: 'en' },
-  { label: 'Français', value: 'fr' },
-  { label: 'Italiano', value: 'it' },
-  { label: 'Português', value: 'pt' },
 ];
 
 const statusOptions = [
