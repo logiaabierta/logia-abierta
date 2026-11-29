@@ -21,7 +21,6 @@ export async function getStaticPaths({ paginate }) {
 
   for (const lang of Object.keys(LOCALES)) {
     const authors = authorFiles
-      .filter((author) => (author.data.languages || ["es"]).includes(lang))
       .map((author) => {
         const name = author.data.publicName;
 
