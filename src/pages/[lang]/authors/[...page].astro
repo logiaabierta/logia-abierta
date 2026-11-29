@@ -4,14 +4,22 @@ import Hero from "../../../components/Hero.astro";
 import AuthorCardRow from "../../../components/AuthorCardRow.astro";
 import Pagination from "../../../components/Pagination.astro";
 
-import { getCollection } from "astro:content";
 import { LOCALES } from "../../../i18n";
+
+const authorFiles: Record<string, any> = import.meta.glob(
+  "../../../content/authors/*.json",
+  { eager: true, import: "default" },
+);
 
 export async function getStaticPaths({ paginate }) {
   const paths = [];
 
   for (const lang of Object.keys(LOCALES)) {
-    const authors = (await getCollection("authors"))
+    const authors = Object.entries(authorFiles)
+      .map(([path, data]) => ({
+        id: path.split("/").pop()?.replace(/\.json$/, "") || "",
+        data,
+      }))
       .filter((author) => (author.data.languages || ["es"]).includes(lang))
       .map((author) => {
         const name = author.data.publicName;
@@ -29,7 +37,7 @@ export async function getStaticPaths({ paginate }) {
           country: author.data.country,
           job: author.data.archetype !== "otro" ? author.data.archetype : "",
           description: author.data.bio || `Perfil editorial de ${name} en Logia Abierta.`,
-          slug: author.id.replace(/\.json$/, ""),
+          slug: author.id,
           image: author.data.avatarImage?.src || author.data.avatarUrl,
           imageAlt: author.data.avatarImage?.alt || author.data.avatarAlt || name,
         };
