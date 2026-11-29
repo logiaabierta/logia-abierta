@@ -165,7 +165,10 @@ export default config({
       format: 'json',
       columns: ['publicName', 'displayMode', 'country'],
       schema: {
-        publicName: fields.text({ label: 'Nombre público / pseudónimo', validation: { isRequired: true, length: { min: 2, max: 80 } } }),
+        publicName: fields.slug({
+          name: { label: 'Nombre público / pseudónimo', validation: { isRequired: true, length: { min: 2, max: 80 } } },
+          slug: { label: 'URL del autor' },
+        }),
         displayMode: fields.select({
           label: 'Cómo publicar',
           options: [

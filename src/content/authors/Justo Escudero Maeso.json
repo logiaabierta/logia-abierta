@@ -1,4 +1,5 @@
 {
+  "publicName": "Justo Escudero Maeso",
   "displayMode": "pseudonym",
   "internalIdentity": "Josue Sumo Sacerdote",
   "realName": "Henry Hernandez",
@@ -8,5 +9,6 @@
   ],
   "rites": [],
   "country": "DO",
-  "avatarImage": {}
+  "avatarImage": {},
+  "bio": "Autor de Logia Abierta."
 }

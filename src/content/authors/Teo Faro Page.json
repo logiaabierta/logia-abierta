@@ -1,4 +1,5 @@
 {
+  "publicName": "Teo Faro Page",
   "displayMode": "pseudonym",
   "internalIdentity": "Profeta Ageo",
   "realName": "Angel Cruz",
@@ -8,5 +9,6 @@
   ],
   "rites": [],
   "country": "DO",
-  "avatarImage": {}
+  "avatarImage": {},
+  "bio": "Autor de Logia Abierta."
 }

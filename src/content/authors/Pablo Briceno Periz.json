@@ -1,4 +1,5 @@
 {
+  "publicName": "Pablo Briceno Periz",
   "displayMode": "pseudonym",
   "internalIdentity": "Zorobabel Principe de Jerusalen",
   "realName": "Miguel Carrasco",
@@ -8,5 +9,6 @@
   ],
   "rites": [],
   "country": "DO",
-  "avatarImage": {}
+  "avatarImage": {},
+  "bio": "Autor de Logia Abierta."
 }
