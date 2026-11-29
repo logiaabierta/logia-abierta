@@ -5,20 +5,22 @@ import AuthorCardRow from "../../../components/AuthorCardRow.astro";
 import Pagination from "../../../components/Pagination.astro";
 
 import { LOCALES } from "../../../i18n";
+import justoEscuderoMaeso from "../../../content/authors/justo-escudero-maeso.json";
+import logiaAbierta from "../../../content/authors/logia-abierta.json";
+import pabloBricenoPeriz from "../../../content/authors/pablo-briceno-periz.json";
+import teoFaroPage from "../../../content/authors/teo-faro-page.json";
 
 export async function getStaticPaths({ paginate }) {
   const paths = [];
-  const authorFiles: Record<string, any> = import.meta.glob(
-    "../../../content/authors/*.json",
-    { eager: true, import: "default" },
-  );
+  const authorFiles = [
+    { id: "justo-escudero-maeso", data: justoEscuderoMaeso },
+    { id: "logia-abierta", data: logiaAbierta },
+    { id: "pablo-briceno-periz", data: pabloBricenoPeriz },
+    { id: "teo-faro-page", data: teoFaroPage },
+  ];
 
   for (const lang of Object.keys(LOCALES)) {
-    const authors = Object.entries(authorFiles)
-      .map(([path, data]) => ({
-        id: path.split("/").pop()?.replace(/\.json$/, "") || "",
-        data,
-      }))
+    const authors = authorFiles
       .filter((author) => (author.data.languages || ["es"]).includes(lang))
       .map((author) => {
         const name = author.data.publicName;
