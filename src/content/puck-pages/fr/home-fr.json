@@ -2,7 +2,7 @@
   "title": "Logia Abierta", "description": "Une bibliothèque éditoriale vivante avec essais, podcasts, vidéos et tracés pour étudier avec calme.", "lang": "fr", "slug": "home", "template": "landing", "status": "published",
   "seo": { "title": "Logia Abierta", "description": "Essais, podcasts, vidéos et tracés pour étudier avec calme." },
   "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
-    { "type": "Hero", "props": { "eyebrow": "Bibliothèque vivante", "title": "Logia Abierta", "summary": "Essais, conversations et ressources pour penser la franc-maçonnerie avec rigueur, beauté et liberté intérieure.", "primaryLabel": "Lire les articles", "primaryHref": "/fr/blog", "secondaryLabel": "Voir les liens", "secondaryHref": "/fr/links" } },
+    { "type": "Hero", "props": { "eyebrow": "Bibliothèque vivante", "title": "Logia Abierta", "summary": "Essais, conversations et ressources pour penser la franc-maçonnerie avec rigueur, beauté et liberté intérieure.", "primaryLabel": "Lire les articles", "primaryHref": "/fr/ensayos", "secondaryLabel": "Voir les liens", "secondaryHref": "/fr/links" } },
     { "type": "FeatureGrid", "props": { "eyebrow": "Formats", "title": "Trois façons d’étudier", "items": [
       { "label": "Texte", "title": "Essais et tracés", "text": "Articles de fond, guides et textes conçus pour la recherche, la lecture lente et l’archive." },
       { "label": "Vidéo", "title": "Conférences et cours", "text": "Pages avec vidéo, transcription, notes et ressources complémentaires." },

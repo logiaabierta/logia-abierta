@@ -6,14 +6,13 @@ import ThemeToggle from "./ThemeToggle.astro";
 import { homeT } from "../i18n/home";
 const locale = Astro.currentLocale;
 const t = homeT(locale);
-const essayTitles = { es: "Ensayos", en: "Essays", fr: "Essais", it: "Saggi", pt: "Ensaios" };
 const menuTitles = {
   Magazine: t.magazine,
   Authors: t.authors,
   Links: t.links,
   Audio: t.audio,
   Videos: t.videos,
-  Ensayos: essayTitles[locale] || essayTitles.es,
+  Ensayos: t.articles,
 };
 
 ---

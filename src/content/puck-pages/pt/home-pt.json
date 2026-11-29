@@ -2,7 +2,7 @@
   "title": "Logia Abierta", "description": "Uma biblioteca editorial viva com ensaios, podcasts, vídeos e traçados para estudar com calma.", "lang": "pt", "slug": "home", "template": "landing", "status": "published",
   "seo": { "title": "Logia Abierta", "description": "Ensaios, podcasts, vídeos e traçados para estudar com calma." },
   "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
-    { "type": "Hero", "props": { "eyebrow": "Biblioteca viva", "title": "Logia Abierta", "summary": "Ensaios, conversas e recursos para pensar a maçonaria com rigor, beleza e liberdade interior.", "primaryLabel": "Ler artigos", "primaryHref": "/pt/blog", "secondaryLabel": "Ver ligações", "secondaryHref": "/pt/links" } },
+    { "type": "Hero", "props": { "eyebrow": "Biblioteca viva", "title": "Logia Abierta", "summary": "Ensaios, conversas e recursos para pensar a maçonaria com rigor, beleza e liberdade interior.", "primaryLabel": "Ler artigos", "primaryHref": "/pt/ensayos", "secondaryLabel": "Ver ligações", "secondaryHref": "/pt/links" } },
     { "type": "FeatureGrid", "props": { "eyebrow": "Formatos", "title": "Três formas de estudar", "items": [
       { "label": "Texto", "title": "Ensaios e traçados", "text": "Artigos aprofundados, guias e textos preparados para pesquisa, leitura lenta e arquivo." },
       { "label": "Vídeo", "title": "Palestras e aulas", "text": "Páginas com vídeo, transcrição, notas e recursos complementares." },

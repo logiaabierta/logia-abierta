@@ -2,7 +2,7 @@
   "title": "Logia Abierta", "description": "Una biblioteca editoriale viva con saggi, podcast, video e tavole per studiare con calma.", "lang": "it", "slug": "home", "template": "landing", "status": "published",
   "seo": { "title": "Logia Abierta", "description": "Saggi, podcast, video e tavole per studiare con calma." },
   "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
-    { "type": "Hero", "props": { "eyebrow": "Biblioteca viva", "title": "Logia Abierta", "summary": "Saggi, conversazioni e risorse per pensare la massoneria con rigore, bellezza e libertà interiore.", "primaryLabel": "Leggi gli articoli", "primaryHref": "/it/blog", "secondaryLabel": "Vedi i collegamenti", "secondaryHref": "/it/links" } },
+    { "type": "Hero", "props": { "eyebrow": "Biblioteca viva", "title": "Logia Abierta", "summary": "Saggi, conversazioni e risorse per pensare la massoneria con rigore, bellezza e libertà interiore.", "primaryLabel": "Leggi gli articoli", "primaryHref": "/it/ensayos", "secondaryLabel": "Vedi i collegamenti", "secondaryHref": "/it/links" } },
     { "type": "FeatureGrid", "props": { "eyebrow": "Formati", "title": "Tre modi di studiare", "items": [
       { "label": "Testo", "title": "Saggi e tavole", "text": "Articoli approfonditi, guide e testi preparati per la ricerca, la lettura lenta e l’archivio." },
       { "label": "Video", "title": "Conferenze e lezioni", "text": "Pagine con video, trascrizioni, note e risorse complementari." },

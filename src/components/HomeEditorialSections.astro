@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { getBlogPosts } from "../lib/editorialContent";
 import { formatDate } from "../utils/dateFormatter";
 import { homeT, dateLocale } from "../i18n/home";
 
@@ -11,8 +10,7 @@ const t = homeT(locale);
 const toSlug = (entry) => entry.id.replace(/\.(md|mdx)$/, "");
 const byDateDesc = (a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf();
 
-const [articles, essays, podcasts, audio, videos] = await Promise.all([
-  getBlogPosts(locale),
+const [essays, podcasts, audio, videos] = await Promise.all([
   getCollection("essays", ({ data }) => data.lang === locale),
   getCollection("podcasts", ({ data }) => data.status === "published" && data.lang === locale),
   getCollection("audioEpisodes", ({ data }) => data.status === "published" && data.lang === locale),
@@ -22,14 +20,6 @@ const [articles, essays, podcasts, audio, videos] = await Promise.all([
 const publicationTypes = [
   {
     label: t.articles,
-    description: t.articlesDesc,
-    href: `/${locale}/blog`,
-    count: articles.length,
-    latest: articles[0]?.title,
-    icon: "lucide:file-text",
-  },
-  {
-    label: t.essays,
     description: t.essaysDesc,
     href: `/${locale}/ensayos`,
     count: essays.length,
@@ -63,15 +53,8 @@ const publicationTypes = [
 ];
 
 const latestItems = [
-  ...articles.map((item) => ({
-    type: t.article,
-    title: item.title,
-    description: item.description,
-    date: item.date,
-    href: `/${locale}/blog/${item.slug}`,
-  })),
   ...essays.map((item) => ({
-    type: t.essay,
+    type: t.article,
     title: item.data.title,
     description: item.data.description,
     date: item.data.pubDate,
@@ -109,7 +92,7 @@ const latestItems = [
           <p class="font-semibold uppercase text-sm tracking-[0.12em] opacity-70">{t.editorial}</p>
           <h2 class="h1 mt-2">{t.publicationTypes}</h2>
         </div>
-        <a href={`/${locale}/blog`} class="btn btn-link text-inherit uppercase no-underline group p-0">
+        <a href={`/${locale}/ensayos`} class="btn btn-link text-inherit uppercase no-underline group p-0">
           {t.explore}
           <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
         </a>

@@ -29,10 +29,6 @@ export const SITE_TOPICS = [
 ];
 export const menu = [
   {
-    url: "/blog",
-    title: "Magazine",
-  },
-  {
     url: "/podcast",
     title: "Podcast",
   },

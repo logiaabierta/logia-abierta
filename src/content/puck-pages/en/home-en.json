@@ -2,7 +2,7 @@
   "title": "Logia Abierta", "description": "A living editorial library of essays, podcasts, videos and papers for thoughtful study.", "lang": "en", "slug": "home", "template": "landing", "status": "published",
   "seo": { "title": "Logia Abierta", "description": "Essays, podcasts, videos and papers for thoughtful study." },
   "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
-    { "type": "Hero", "props": { "eyebrow": "Living library", "title": "Logia Abierta", "summary": "Essays, conversations and resources for exploring Freemasonry with rigor, beauty and inner freedom.", "primaryLabel": "Read articles", "primaryHref": "/en/blog", "secondaryLabel": "View links", "secondaryHref": "/en/links" } },
+    { "type": "Hero", "props": { "eyebrow": "Living library", "title": "Logia Abierta", "summary": "Essays, conversations and resources for exploring Freemasonry with rigor, beauty and inner freedom.", "primaryLabel": "Read articles", "primaryHref": "/en/ensayos", "secondaryLabel": "View links", "secondaryHref": "/en/links" } },
     { "type": "FeatureGrid", "props": { "eyebrow": "Formats", "title": "Three ways to study", "items": [
       { "label": "Text", "title": "Essays and papers", "text": "Long-form articles, guides and pieces prepared for search, slow reading and archiving." },
       { "label": "Video", "title": "Lectures and classes", "text": "Pages with video, transcripts, notes and complementary resources." },
