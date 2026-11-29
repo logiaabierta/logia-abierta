@@ -6,13 +6,12 @@ import Pagination from "../../../components/Pagination.astro";
 
 import { LOCALES } from "../../../i18n";
 
-const authorFiles: Record<string, any> = import.meta.glob(
-  "../../../content/authors/*.json",
-  { eager: true, import: "default" },
-);
-
 export async function getStaticPaths({ paginate }) {
   const paths = [];
+  const authorFiles: Record<string, any> = import.meta.glob(
+    "../../../content/authors/*.json",
+    { eager: true, import: "default" },
+  );
 
   for (const lang of Object.keys(LOCALES)) {
     const authors = Object.entries(authorFiles)
