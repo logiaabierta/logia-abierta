@@ -1,9 +1,14 @@
+---
+import { homeT } from "../i18n/home";
+const t = homeT(Astro.currentLocale);
+---
+
 <button
   type="button"
   class="scroll-top-button"
   data-scroll-top
-  aria-label="Back to top"
-  title="Back to top"
+  aria-label={t.top}
+  title={t.top}
 >
   <span aria-hidden="true">^</span>
 </button>

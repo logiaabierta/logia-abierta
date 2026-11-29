@@ -3,8 +3,10 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { getBlogPosts } from "../lib/editorialContent";
 import { formatDate } from "../utils/dateFormatter";
+import { homeT, dateLocale } from "../i18n/home";
 
 const locale = Astro.currentLocale || "es";
+const t = homeT(locale);
 
 const toSlug = (entry) => entry.id.replace(/\.(md|mdx)$/, "");
 const byDateDesc = (a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf();
@@ -19,40 +21,40 @@ const [articles, essays, podcasts, audio, videos] = await Promise.all([
 
 const publicationTypes = [
   {
-    label: "Artículos",
-    description: "Lecturas editoriales, SEO y publicaciones frecuentes.",
+    label: t.articles,
+    description: t.articlesDesc,
     href: `/${locale}/blog`,
     count: articles.length,
     latest: articles[0]?.title,
     icon: "lucide:file-text",
   },
   {
-    label: "Ensayos / MDX",
-    description: "Piezas con Mermaid, Impress.js y componentes interactivos.",
+    label: t.essays,
+    description: t.essaysDesc,
     href: `/${locale}/ensayos`,
     count: essays.length,
     latest: essays[0]?.data.title,
     icon: "lucide:braces",
   },
   {
-    label: "Podcast",
-    description: "Episodios principales y conversaciones publicadas.",
+    label: t.podcasts,
+    description: t.podcastsDesc,
     href: `/${locale}/podcast`,
     count: podcasts.length,
     latest: podcasts[0]?.data.title,
     icon: "lucide:radio",
   },
   {
-    label: "Audio",
-    description: "Reflexiones, trazados, lecturas y archivos sonoros.",
+    label: t.audio,
+    description: t.audioDesc,
     href: `/${locale}/audio`,
     count: audio.length,
     latest: audio[0]?.data.title,
     icon: "lucide:audio-lines",
   },
   {
-    label: "Videos",
-    description: "Ponencias, clases, entrevistas y piezas audiovisuales.",
+    label: t.videos,
+    description: t.videosDesc,
     href: `/${locale}/videos`,
     count: videos.length,
     latest: videos[0]?.data.title,
@@ -62,35 +64,35 @@ const publicationTypes = [
 
 const latestItems = [
   ...articles.map((item) => ({
-    type: "Artículo",
+    type: t.article,
     title: item.title,
     description: item.description,
     date: item.date,
     href: `/${locale}/blog/${item.slug}`,
   })),
   ...essays.map((item) => ({
-    type: "Ensayo",
+    type: t.essay,
     title: item.data.title,
     description: item.data.description,
     date: item.data.pubDate,
     href: `/${locale}/ensayos/${toSlug(item)}`,
   })),
   ...podcasts.map((item) => ({
-    type: "Podcast",
+    type: t.podcasts,
     title: item.data.title,
     description: item.data.description,
     date: item.data.pubDate,
     href: `/${locale}/podcast/${toSlug(item)}`,
   })),
   ...audio.map((item) => ({
-    type: "Audio",
+    type: t.audio,
     title: item.data.title,
     description: item.data.description,
     date: item.data.pubDate,
     href: `/${locale}/audio/${toSlug(item)}`,
   })),
   ...videos.map((item) => ({
-    type: "Video",
+    type: t.video,
     title: item.data.title,
     description: item.data.description,
     date: item.data.pubDate,
@@ -104,11 +106,11 @@ const latestItems = [
     <div class="border-t pt-8">
       <div class="flex flex-wrap gap-4 justify-between items-end">
         <div>
-          <p class="font-semibold uppercase text-sm tracking-[0.12em] opacity-70">Editorial</p>
-          <h2 class="h1 mt-2">Tipos de publicación</h2>
+          <p class="font-semibold uppercase text-sm tracking-[0.12em] opacity-70">{t.editorial}</p>
+          <h2 class="h1 mt-2">{t.publicationTypes}</h2>
         </div>
         <a href={`/${locale}/blog`} class="btn btn-link text-inherit uppercase no-underline group p-0">
-          Explorar
+          {t.explore}
           <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
         </a>
       </div>
@@ -122,7 +124,7 @@ const latestItems = [
             </div>
             <h3 class="h4 mt-8 group-hover:underline">{item.label}</h3>
             <p class="text-sm opacity-75 mt-3">{item.description}</p>
-            {item.latest && <p class="text-sm font-semibold mt-auto pt-6">Último: {item.latest}</p>}
+            {item.latest && <p class="text-sm font-semibold mt-auto pt-6">{t.latest}: {item.latest}</p>}
           </a>
         ))}
       </div>
@@ -131,8 +133,8 @@ const latestItems = [
     {latestItems.length > 0 && (
       <div class="border-t mt-12 pt-8">
         <div class="flex flex-wrap gap-4 justify-between items-end">
-          <h2 class="uppercase">Últimas publicaciones</h2>
-          <p class="text-sm opacity-70">Artículos, ensayos, audio y video desde Keystatic.</p>
+          <h2 class="uppercase">{t.latestPublications}</h2>
+          <p class="text-sm opacity-70">{t.latestIntro}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 mt-8">
@@ -140,7 +142,7 @@ const latestItems = [
             <article class="border-t pt-5">
               <div class="flex justify-between gap-4 text-sm uppercase opacity-70">
                 <span>{item.type}</span>
-                <span>{formatDate(item.date)}</span>
+                <span>{formatDate(item.date, dateLocale(locale))}</span>
               </div>
               <a href={item.href} class="group">
                 <h3 class="h4 mt-4 group-hover:underline">{item.title}</h3>

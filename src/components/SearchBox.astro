@@ -1,26 +1,37 @@
 ---
 import { Icon } from "astro-icon/components";
+import { homeT } from "../i18n/home";
+const locale = Astro.currentLocale;
+const t = homeT(locale);
+const searchLabel = t.search;
+const unavailableMessages = {
+  es: "La búsqueda estará disponible después de compilar el sitio.",
+  en: "Search will be available after the site is built.",
+  fr: "La recherche sera disponible après la compilation du site.",
+  it: "La ricerca sarà disponibile dopo la compilazione del sito.",
+  pt: "A pesquisa estará disponível após a compilação do site.",
+};
 ---
 
-<div class="site-search" data-site-search>
+<div class="site-search" data-site-search data-unavailable-message={unavailableMessages[locale] || unavailableMessages.es}>
   <button
     type="button"
     class="site-search-button"
     data-search-toggle
     aria-expanded="false"
     aria-controls="site-search-panel"
-    aria-label="Search"
-    title="Search"
+    aria-label={searchLabel}
+    title={searchLabel}
   >
     <Icon name="lucide:search" aria-hidden="true" class="size-4" />
   </button>
   <div class="site-search-panel" id="site-search-panel" data-search-panel hidden>
-    <label class="sr-only" for="site-search-input">Search Logia Abierta</label>
+    <label class="sr-only" for="site-search-input">{t.searchSite}</label>
     <input
       id="site-search-input"
       data-search-input
       type="search"
-      placeholder="Buscar..."
+      placeholder={`${t.search}...`}
       autocomplete="off"
     />
     <div class="site-search-results" data-search-results></div>
@@ -62,7 +73,7 @@ import { Icon } from "astro-icon/components";
     const search = await loadPagefind();
 
     if (!search) {
-      results.innerHTML = "<p>La búsqueda estará disponible después del build.</p>";
+      results.innerHTML = `<p>${root?.dataset.unavailableMessage || ""}</p>`;
       return;
     }
 

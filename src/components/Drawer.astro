@@ -3,12 +3,23 @@ import { menu } from "../consts";
 import Socials from "./Socials.astro";
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import { homeT } from "../i18n/home";
 const locale = Astro.currentLocale;
+const t = homeT(locale);
+const essayTitles = { es: "Ensayos", en: "Essays", fr: "Essais", it: "Saggi", pt: "Ensaios" };
+const menuTitles = {
+  Magazine: t.magazine,
+  Authors: t.authors,
+  Links: t.links,
+  Audio: t.audio,
+  Videos: t.videos,
+  Ensayos: essayTitles[locale] || essayTitles.es,
+};
 
 ---
 
 <div class="drawer-side">
-  <label for="my-drawer-2" aria-label="close sidebar" class="drawer-overlay"
+  <label for="my-drawer-2" aria-label={t.closeMenu} class="drawer-overlay"
   ></label>
   <div
     class="menu bg-base-200 min-h-full w-80 p-4 flex flex-col justify-between gap-4"
@@ -20,7 +31,7 @@ const locale = Astro.currentLocale;
         menu.map((link) => (
           <li>
             <a class="hover:underline" href={`/${locale}${link.url}`}>
-              {link.title}
+              {menuTitles[link.title] || link.title}
             </a>
           </li>
         ))

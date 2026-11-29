@@ -2,8 +2,10 @@
 import { Icon } from "astro-icon/components";
 import AuthorCard from "../components/AuthorCard.astro";
 import { getCollection } from "astro:content";
+import { homeT } from "../i18n/home";
 
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 
 const authors = (await getCollection("authors"))
   .filter((author) => (author.data.languages || ["es"]).includes(locale))
@@ -35,12 +37,12 @@ const authors = (await getCollection("authors"))
       <div class="container">
         <div class="border-t pt-8">
           <div class="flex flex-wrap gap-4 justify-between items-center">
-            <h2 class="h1">Authors</h2>
+            <h2 class="h1">{t.authors}</h2>
             <a
               href={`/${locale}/authors`}
               class="btn btn-link text-inherit uppercase no-underline group p-0"
             >
-              All Authors
+              {t.allAuthors}
               <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
             </a>
           </div>

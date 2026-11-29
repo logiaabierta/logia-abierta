@@ -1,8 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import { getBlogPosts } from "../lib/editorialContent";
+import { homeT } from "../i18n/home";
 
 const locale = Astro.currentLocale || "es";
+const t = homeT(locale);
 const [posts, essays] = await Promise.all([
   getBlogPosts(locale),
   getCollection("essays", ({ data }) => data.lang === locale),
@@ -21,7 +23,7 @@ const headlines = [
         <b>Logia Abierta+++</b>
       </p>
       {
-        (headlines.length > 0 ? headlines : ["Publicaciones editoriales, ensayos y recursos de Logia Abierta"]).map((headline) => (
+        (headlines.length > 0 ? headlines : [t.fallbackHeadline]).map((headline) => (
           <p class="shrink-0">
             {headline} +++
           </p>

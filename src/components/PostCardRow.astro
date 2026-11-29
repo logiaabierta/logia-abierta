@@ -1,6 +1,7 @@
 ---
 import Image from "astro/components/Image.astro";
 import { formatDate } from "../utils/dateFormatter";
+import { homeT, dateLocale } from "../i18n/home";
 
 const {
   title,
@@ -15,6 +16,7 @@ const {
 } = Astro.props;
 
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 const categorySlug = categories?.slug?.current || categories?.slug;
 const categoryTitle = categories?.title;
 
@@ -46,19 +48,19 @@ const categoryTitle = categories?.title;
     >
       {author && (
         <p>
-          <b class="mr-2">Text</b>
+          <b class="mr-2">{t.text}</b>
           <a href={`/${locale}/authors/${author.slug?.current || author.slug}`} class="hover:underline">
             {author.name}
           </a>
         </p>
       )}
       <p>
-        <b class="mr-2">Date</b>
-        <span>{formatDate(_createdAt)}</span>
+        <b class="mr-2">{t.date}</b>
+        <span>{formatDate(_createdAt, dateLocale(locale))}</span>
       </p>
       <p>
-        <b class="mr-2">Read</b>
-        <span>{duration} Min</span>
+        <b class="mr-2">{t.reading}</b>
+        <span>{duration} {t.minutes}</span>
       </p>
 
       {categorySlug && categoryTitle && (

@@ -1,0 +1,17 @@
+{
+  "title": "Logia Abierta", "description": "Una biblioteca editoriale viva con saggi, podcast, video e tavole per studiare con calma.", "lang": "it", "slug": "home", "template": "landing", "status": "published",
+  "seo": { "title": "Logia Abierta", "description": "Saggi, podcast, video e tavole per studiare con calma." },
+  "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
+    { "type": "Hero", "props": { "eyebrow": "Biblioteca viva", "title": "Logia Abierta", "summary": "Saggi, conversazioni e risorse per pensare la massoneria con rigore, bellezza e libertà interiore.", "primaryLabel": "Leggi gli articoli", "primaryHref": "/it/blog", "secondaryLabel": "Vedi i collegamenti", "secondaryHref": "/it/links" } },
+    { "type": "FeatureGrid", "props": { "eyebrow": "Formati", "title": "Tre modi di studiare", "items": [
+      { "label": "Testo", "title": "Saggi e tavole", "text": "Articoli approfonditi, guide e testi preparati per la ricerca, la lettura lenta e l’archivio." },
+      { "label": "Video", "title": "Conferenze e lezioni", "text": "Pagine con video, trascrizioni, note e risorse complementari." },
+      { "label": "Audio", "title": "Podcast e riflessioni", "text": "Episodi con note, collegamenti e contesto editoriale riutilizzabile." }
+    ] } },
+    { "type": "CTA", "props": { "eyebrow": "Comunità", "title": "Segui la ricerca", "text": "Aggiungi il feed RSS o visita i nostri canali per ricevere le nuove pubblicazioni.", "label": "Apri i collegamenti", "href": "/it/links" } },
+    { "type": "StatBand", "props": { "eyebrow": "Pronto a crescere", "title": "Contenuto statico, veloce e pronto per la ricerca", "stats": [
+      { "value": "5", "label": "Lingue principali" }, { "value": "3", "label": "Formati editoriali" }, { "value": "Domande", "label": "Blocchi per risposte generative" }
+    ] } },
+    { "type": "Newsletter", "props": { "eyebrow": "Comunità", "title": "Ricevi le nuove pubblicazioni", "text": "Saggi, podcast, video e risorse per studiare con calma.", "emailPlaceholder": "tu@email.com", "buttonLabel": "Iscriviti" } }
+  ] }
+}

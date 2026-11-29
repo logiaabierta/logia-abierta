@@ -1,13 +1,23 @@
 ---
 import { Icon } from "astro-icon/components";
+import { homeT } from "../i18n/home";
 
 const year = new Date().getFullYear();
+const t = homeT(Astro.currentLocale);
+const locale = Astro.currentLocale || "es";
+const signature = {
+  es: { made: "hecho con", in: "en", country: "República Dominicana" },
+  en: { made: "made with", in: "in", country: "Dominican Republic" },
+  fr: { made: "fait avec", in: "en", country: "République dominicaine" },
+  it: { made: "fatto con", in: "nella", country: "Repubblica Dominicana" },
+  pt: { made: "feito com", in: "na", country: "República Dominicana" },
+}[locale] || { made: "hecho con", in: "en", country: "República Dominicana" };
 ---
 
 <div class="site-signature">
   <p>
-    <span aria-label={`Copyleft ${year}`}>🄯</span> {year} hecho con <Icon name="lucide:heart" aria-hidden="true" class="site-signature-heart size-[1em]" /> en <span aria-label="República Dominicana">🇩🇴</span>
-    <span>by Logia Abierta</span>
+    <span aria-label={`Copyleft ${year}`}>🄯</span> {year} {signature.made} <Icon name="lucide:heart" aria-hidden="true" class="site-signature-heart size-[1em]" /> {signature.in} <span aria-label={signature.country}>🇩🇴</span>
+    <span>{t.by} Logia Abierta</span>
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
       CC BY-NC-SA 4.0
     </a>

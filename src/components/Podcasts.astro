@@ -2,8 +2,10 @@
 import { Icon } from "astro-icon/components";
 import PodcastCard from "../components/PodcastCard.astro";
 import { getCollection } from "astro:content";
+import { homeT } from "../i18n/home";
 
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 
 const podcasts = (await getCollection("podcasts"))
   .filter((podcast) => podcast.data.status === "published" && podcast.data.lang === locale)
@@ -30,7 +32,7 @@ const podcasts = (await getCollection("podcasts"))
               href={`/${locale}/podcast`}
               class="btn btn-link text-inherit uppercase no-underline group p-0"
             >
-              All Episodes
+              {t.allEpisodes}
               <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
             </a>
           </div>

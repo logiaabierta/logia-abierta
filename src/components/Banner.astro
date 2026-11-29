@@ -1,9 +1,12 @@
 ---
 import { r2Asset } from "../lib/r2Assets";
+import { homeT } from "../i18n/home";
+const locale = Astro.currentLocale;
+const t = homeT(locale);
 ---
 
 <div>
-  <h4 class="uppercase font-semibold text-xl">Printmagazine</h4>
+  <h4 class="uppercase font-semibold text-xl">{t.printMagazine}</h4>
   <p class="text-5xl">03/2022</p>
 
   <a href="#" class="grid mt-10">
@@ -22,7 +25,7 @@ import { r2Asset } from "../lib/r2Assets";
       <div>
         <p class="text-5xl md:text-7xl leading-[0.8]">LOGIA</p>
         <p class="text-5xl md:text-7xl leading-[0.8]">ABIERTA</p>
-        <p class="uppercase text-3xl mt-4">MAGAZINE</p>
+        <p class="uppercase text-3xl mt-4">{t.magazine}</p>
       </div>
 
       <div class="flex justify-between items-end">
@@ -31,12 +34,12 @@ import { r2Asset } from "../lib/r2Assets";
             class="rounded-full w-[114px] h-[114px] text-black bg-[#ECC584] uppercase text-center flex items-center mb-4"
           >
             <div class="-rotate-12">
-              <p class="text-[12px]">Exclusive</p>
+              <p class="text-[12px]">{t.exclusive}</p>
               <p class="text-md leading-none my-1 font-semibold">
                 Jacob Gronberg
               </p>
               <hr class="w-[50%] mx-auto my-1 mt-2" />
-              <p class="text-[12px]">Interview</p>
+              <p class="text-[12px]">{t.interview}</p>
             </div>
           </div>
           <p class="text-3xl">03/2022</p>
@@ -51,6 +54,6 @@ import { r2Asset } from "../lib/r2Assets";
     href="#"
     class="btn btn-neutral btn-lg shadow-none uppercase mt-4 rounded-none hover:bg-white hover:text-black"
   >
-    BUtton
+    {t.viewMagazine}
   </a>
 </div>

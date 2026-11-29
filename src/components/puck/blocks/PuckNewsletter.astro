@@ -1,5 +1,7 @@
 ---
+import { homeT } from "../../../i18n/home";
 const { eyebrow, title, text, emailPlaceholder, buttonLabel } = Astro.props;
+const t = homeT(Astro.currentLocale);
 ---
 
 <section class="section puck-newsletter" data-motion-reveal>
@@ -10,8 +12,8 @@ const { eyebrow, title, text, emailPlaceholder, buttonLabel } = Astro.props;
       {text && <p>{text}</p>}
     </div>
     <form>
-      <input type="email" placeholder={emailPlaceholder || 'tu@email.com'} aria-label="Email" />
-      <button type="button">{buttonLabel || 'Suscribirme'}</button>
+      <input type="email" placeholder={emailPlaceholder || t.email} aria-label={t.email} />
+      <button type="button">{buttonLabel || t.subscribe}</button>
     </form>
   </div>
 </section>

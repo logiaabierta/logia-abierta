@@ -1,12 +1,14 @@
 ---
 import { getBlogPosts } from "../lib/editorialContent";
+import { homeT } from "../i18n/home";
 
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 const posts = (await getBlogPosts(locale)).slice(0, 3);
 ---
 
 <div>
-  <h4 class="uppercase font-semibold text-xl">Most Popular</h4>
+  <h4 class="uppercase font-semibold text-xl">{t.popular}</h4>
 
   <ul class="grid">
     {posts.map((post, index) => (
@@ -17,7 +19,7 @@ const posts = (await getBlogPosts(locale)).slice(0, 3);
             <h5 class="font-semibold text-2xl mb-3">{post.title}</h5>
             {post.author && (
               <p>
-                <b class="mr-2">Text</b>
+                <b class="mr-2">{t.text}</b>
                 <span>{post.author.name}</span>
               </p>
             )}

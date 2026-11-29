@@ -1,5 +1,6 @@
 ---
 import Image from "astro/components/Image.astro";
+import { homeT } from "../i18n/home";
 const {
   name,
   city,
@@ -17,6 +18,7 @@ const {
   honors = [],
 } = Astro.props;
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 const languageBadges = (activeLanguages || []).map((language) => String(language).toUpperCase());
 const masonicBadges =
   showMasonicProfile === false
@@ -59,11 +61,11 @@ const masonicBadges =
         class="flex flex-wrap gap-x-6 gap-y-3 justify-start items-center mt-4"
       >
         {job && <p>
-          <b class="mr-2">Job</b>
+          <b class="mr-2">{t.job}</b>
           <span class="hover:underline"> {job} </span>
         </p>}
         {city && <p>
-          <b class="mr-2">City</b>
+          <b class="mr-2">{t.city}</b>
           <span>{city}</span>
         </p>}
       </div>

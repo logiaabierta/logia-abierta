@@ -1,0 +1,17 @@
+{
+  "title": "Logia Abierta", "description": "A living editorial library of essays, podcasts, videos and papers for thoughtful study.", "lang": "en", "slug": "home", "template": "landing", "status": "published",
+  "seo": { "title": "Logia Abierta", "description": "Essays, podcasts, videos and papers for thoughtful study." },
+  "puck": { "root": { "props": { "pageLayout": "full" } }, "content": [
+    { "type": "Hero", "props": { "eyebrow": "Living library", "title": "Logia Abierta", "summary": "Essays, conversations and resources for exploring Freemasonry with rigor, beauty and inner freedom.", "primaryLabel": "Read articles", "primaryHref": "/en/blog", "secondaryLabel": "View links", "secondaryHref": "/en/links" } },
+    { "type": "FeatureGrid", "props": { "eyebrow": "Formats", "title": "Three ways to study", "items": [
+      { "label": "Text", "title": "Essays and papers", "text": "Long-form articles, guides and pieces prepared for search, slow reading and archiving." },
+      { "label": "Video", "title": "Lectures and classes", "text": "Pages with video, transcripts, notes and complementary resources." },
+      { "label": "Audio", "title": "Podcasts and reflections", "text": "Episodes with notes, links and reusable editorial context." }
+    ] } },
+    { "type": "CTA", "props": { "eyebrow": "Community", "title": "Follow the research", "text": "Add the RSS feed or visit our channels to receive new publications.", "label": "Open links", "href": "/en/links" } },
+    { "type": "StatBand", "props": { "eyebrow": "Ready to grow", "title": "Fast, static content prepared for search", "stats": [
+      { "value": "5", "label": "Core languages" }, { "value": "3", "label": "Editorial formats" }, { "value": "Questions", "label": "Blocks for generative answers" }
+    ] } },
+    { "type": "Newsletter", "props": { "eyebrow": "Community", "title": "Receive new publications", "text": "Essays, podcasts, videos and resources for thoughtful study.", "emailPlaceholder": "you@email.com", "buttonLabel": "Subscribe" } }
+  ] }
+}

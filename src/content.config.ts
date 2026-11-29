@@ -175,7 +175,11 @@ const videos = defineCollection({
 });
 
 const puckPages = defineCollection({
-	loader: glob({ base: './src/content/puck-pages', pattern: '**/*.json' }),
+	loader: glob({
+		base: './src/content/puck-pages',
+		pattern: '**/*.json',
+		generateId: ({ entry }) => entry.replace(/\.json$/, ''),
+	}),
 	schema: z.object({
 		title: z.string(),
 		description: z.string().max(160),

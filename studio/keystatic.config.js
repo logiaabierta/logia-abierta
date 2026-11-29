@@ -85,18 +85,13 @@ const mdxComponents = {
   }),
 };
 
-const storage =
-  process.env.NODE_ENV === 'production' ||
-  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === 'github' ||
-  process.env.KEYSTATIC_STORAGE === 'github'
-    ? {
-        kind: 'github',
-        repo: 'logiaabierta/logia-abierta',
-      }
-    : { kind: 'local' };
-
 export default config({
-  storage,
+  storage: {
+    kind: 'cloud',
+  },
+  cloud: {
+    project: 'logia-abierta/logia-abierta',
+  },
   locale: 'es-ES',
   ui: {
     brand: { name: 'Logia Abierta Studio' },

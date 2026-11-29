@@ -5,7 +5,9 @@ import Subscribe from "../components/Subscride.astro";
 import Banner from "../components/Banner.astro";
 import MostPopularPosts from "../components/MostPopularPosts.astro";
 import { getBlogPosts } from "../lib/editorialContent";
+import { homeT } from "../i18n/home";
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 
 const posts = (await getBlogPosts(locale)).slice(0, 6);
 ---
@@ -25,7 +27,7 @@ const posts = (await getBlogPosts(locale)).slice(0, 6);
               href={`/${locale}/blog`}
               class="btn btn-link mt-10 text-inherit uppercase no-underline group p-0"
             >
-              All articles
+              {t.allArticles}
               <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
             </a>
           </div>

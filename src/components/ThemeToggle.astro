@@ -1,13 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
+import { homeT } from "../i18n/home";
+const locale = Astro.currentLocale;
+const label = homeT(locale).theme;
 ---
 
 <button
   type="button"
   class="btn btn-square btn-ghost"
   data-theme-toggle
-  aria-label="Toggle dark mode"
-  title="Toggle dark mode"
+  aria-label={label}
+  title={label}
 >
   <Icon name="lucide:moon" data-theme-icon="moon" class="size-4" aria-hidden="true" />
   <Icon name="lucide:sun" data-theme-icon="sun" class="hidden size-4" aria-hidden="true" />

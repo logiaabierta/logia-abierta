@@ -4,6 +4,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Drawer from "../components/Drawer.astro";
 import ScrollTopButton from "../components/ScrollTopButton.astro";
+import { homeT } from "../i18n/home";
 
 const {
   title,
@@ -24,6 +25,7 @@ const {
   alternateUrls,
 } = Astro.props;
 const locale = Astro.currentLocale || "en";
+const t = homeT(locale);
 ---
 
 <!doctype html>
@@ -60,7 +62,7 @@ const locale = Astro.currentLocale || "en";
         id="my-drawer-2"
         type="checkbox"
         class="drawer-toggle"
-        aria-label="Toggle menu"
+        aria-label={t.toggleMenu}
       />
 
       <div class="drawer-content flex flex-col">

@@ -2,9 +2,11 @@
 import Image from "astro/components/Image.astro";
 import { formatDate } from "../utils/dateFormatter";
 import { r2Asset } from "../lib/r2Assets";
+import { homeT, dateLocale } from "../i18n/home";
 
 const { title, _createdAt, duration, episod, slug, image } = Astro.props;
 const locale = Astro.currentLocale;
+const t = homeT(locale);
 
 ---
 
@@ -56,12 +58,12 @@ const locale = Astro.currentLocale;
         class="flex flex-wrap gap-x-6 gap-y-3 justify-start items-center mt-10"
       >
         <p>
-          <b class="mr-2">Date</b>
-          <span>{formatDate(_createdAt)}</span>
+          <b class="mr-2">{t.date}</b>
+          <span>{formatDate(_createdAt, dateLocale(locale))}</span>
         </p>
         <p>
-          <b class="mr-2">Duration</b>
-          <span>{duration} Min</span>
+          <b class="mr-2">{t.duration}</b>
+          <span>{duration} {t.minutes}</span>
         </p>
       </div>
     </div>

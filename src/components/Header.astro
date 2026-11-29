@@ -7,7 +7,18 @@ import ThemeToggle from "./ThemeToggle.astro";
 import { Icon } from "astro-icon/components";
 
 import { menu } from "../consts";
+import { homeT } from "../i18n/home";
 const locale = Astro.currentLocale;
+const t = homeT(locale);
+const essayTitles = { es: "Ensayos", en: "Essays", fr: "Essais", it: "Saggi", pt: "Ensaios" };
+const menuTitles = {
+  Magazine: t.magazine,
+  Authors: t.authors,
+  Links: t.links,
+  Audio: t.audio,
+  Videos: t.videos,
+  Ensayos: essayTitles[locale] || essayTitles.es,
+};
 ---
 
 <header class="fixed inset-x-0 top-0 header px-4 z-[1000]">
@@ -20,7 +31,7 @@ const locale = Astro.currentLocale;
         {
           menu.map((link) => (
             <a class="hover:underline" href={`/${locale}${link.url}`}>
-              {link.title}
+              {menuTitles[link.title] || link.title}
             </a>
           ))
         }
@@ -37,7 +48,7 @@ const locale = Astro.currentLocale;
       <div class="flex-none md:hidden">
         <label
           for="my-drawer-2"
-          aria-label="open sidebar"
+          aria-label={t.openMenu}
           class="btn btn-square btn-ghost"
         >
           <Icon name="lucide:menu" aria-hidden="true" class="size-5" />

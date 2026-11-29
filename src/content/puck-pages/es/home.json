@@ -24,7 +24,7 @@
           "summary": "Ensayos, conversaciones y recursos para pensar la masoneria con rigor, belleza y libertad interior.",
           "primaryLabel": "Leer articulos",
           "primaryHref": "/es/blog",
-          "secondaryLabel": "Ver links",
+          "secondaryLabel": "Ver enlaces",
           "secondaryHref": "/es/links"
         }
       },
@@ -37,7 +37,7 @@
             {
               "label": "Texto",
               "title": "Ensayos y trazados",
-              "text": "Articulos largos, guias y piezas preparadas para SEO, lectura lenta y archivo."
+              "text": "Articulos largos, guias y piezas preparadas para buscadores, lectura lenta y archivo."
             },
             {
               "label": "Video",
@@ -47,7 +47,7 @@
             {
               "label": "Audio",
               "title": "Podcast y reflexiones",
-              "text": "Episodios con show notes, enlaces y contexto editorial reutilizable."
+              "text": "Episodios con notas, enlaces y contexto editorial reutilizable."
             }
           ]
         }
@@ -58,7 +58,7 @@
           "eyebrow": "Comunidad",
           "title": "Sigue la investigacion",
           "text": "Agrega el RSS o entra a nuestros canales para recibir nuevas publicaciones.",
-          "label": "Abrir links",
+          "label": "Abrir enlaces",
           "href": "/es/links"
         }
       },
@@ -66,7 +66,7 @@
         "type": "StatBand",
         "props": {
           "eyebrow": "Preparado para crecer",
-          "title": "Contenido estatico, rapido y listo para SEO",
+          "title": "Contenido estatico, rapido y listo para buscadores",
           "stats": [
             {
               "value": "5",
@@ -77,7 +77,7 @@
               "label": "Formatos editoriales"
             },
             {
-              "value": "FAQ",
+              "value": "Preguntas",
               "label": "Bloques para respuestas generativas"
             }
           ]

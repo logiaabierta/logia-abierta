@@ -1,12 +1,14 @@
 ---
 import { Icon } from "astro-icon/components";
 import { LOCALES } from "../../i18n";
+import { homeT } from "../../i18n/home";
 
 type Props = {
   locale?: string;
 };
 
 const { locale = "en" } = Astro.props as Props;
+const t = homeT(locale);
 
 const currentPath = Astro.url.pathname;
 
@@ -41,13 +43,13 @@ const options = Object.entries(LOCALES).map(([lang, config]) => {
 <div class="language-switcher">
   <div class="language-switcher-control">
     <Icon name="lucide:globe" aria-hidden="true" class="size-3 opacity-60" />
-    <label for="lang-switcher" class="sr-only"> Select language </label>
+    <label for="lang-switcher" class="sr-only">{t.selectLanguage}</label>
 
     <select
       class="language-switcher-select"
       id="lang-switcher"
       data-language-select
-      aria-label="Select language"
+      aria-label={t.selectLanguage}
     >
       {
         options.map((opt) => (
