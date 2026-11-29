@@ -5,34 +5,14 @@ import { Icon } from "astro-icon/components";
 const {
   name,
   city,
-  job,
   slug,
   image,
   imageAlt,
   description,
   activeLanguages = [],
-  showMasonicProfile = true,
-  primaryRites = [],
-  craftBodies = [],
-  philosophicalBodies = [],
-  appendantBodies = [],
-  honors = [],
 } = Astro.props;
 const locale = Astro.currentLocale;
 const languageBadges = (activeLanguages || []).map((language) => String(language).toUpperCase());
-const masonicBadges =
-  showMasonicProfile === false
-    ? []
-    : [
-        ...new Set([
-          ...(primaryRites || []),
-          ...(craftBodies || []),
-          ...(philosophicalBodies || []),
-          ...(appendantBodies || []),
-          ...(honors || []),
-        ]),
-      ].slice(0, 5);
-
 ---
 
 <article>
@@ -40,15 +20,19 @@ const masonicBadges =
     href={`/${locale}/authors/${slug}`}
     class="grid grid-cols-1 text-center lg:text-left lg:grid-cols-[150px_1fr] gap-10 items-center"
   >
-    {image &&<Image
-      src={image}
-      alt={imageAlt || name}
-      width="150"
-      height="150"
-      format="webp"
-      quality={80}
-      class="rounded-full aspect-square mx-auto h-auto"
-    /> }
+    {image ? (
+      <Image
+        src={image}
+        alt={imageAlt || name}
+        width="150"
+        height="150"
+        format="webp"
+        quality={80}
+        class="rounded-full aspect-square mx-auto h-auto"
+      />
+    ) : (
+      <div aria-hidden="true" class="hidden lg:block w-[150px] h-[150px]"></div>
+    )}
 
     <div
       class="mx-auto lg:mx-0 flex flex-wrap justify-center md:justify-between items-center"
@@ -58,10 +42,6 @@ const masonicBadges =
       <div
         class="flex flex-wrap gap-x-6 gap-y-3 justify-start items-center mt-4"
       >
-        {job && <p>
-          <b class="mr-2">Job</b>
-          <span> {job} </span>
-        </p>}
         {city && <p>
           <b class="mr-2">City</b>
           <span>{city}</span>
@@ -74,10 +54,9 @@ const masonicBadges =
         </button>
       </div>
       {description && <p class="mt-4 text-sm opacity-70 basis-full">{description}</p>}
-      {(languageBadges.length > 0 || masonicBadges.length > 0) && (
+      {languageBadges.length > 0 && (
         <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2 basis-full">
           {languageBadges.map((badge) => <span class="author-badge">{badge}</span>)}
-          {masonicBadges.map((badge) => <span class="author-badge author-badge-masonic">{badge}</span>)}
         </div>
       )}
     </div>

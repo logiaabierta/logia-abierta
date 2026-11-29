@@ -20,12 +20,6 @@ export async function getStaticPaths({ paginate }) {
         return {
           name,
           activeLanguages: entry.data.languages,
-          showMasonicProfile: true,
-          primaryRites: entry.data.rites,
-          craftBodies: [],
-          philosophicalBodies: [],
-          appendantBodies: [],
-          honors: [],
           personalWebsite: entry.data.website,
           publicEmail: "",
           contacts: [
@@ -37,7 +31,6 @@ export async function getStaticPaths({ paginate }) {
           shortBio: entry.data.bio,
           city: entry.data.city || "",
           country: entry.data.country,
-          job: entry.data.archetype !== "otro" ? entry.data.archetype : "",
           bioText: entry.data.bio,
           masonicNotes: "",
           slug: entry.id.replace(/\.json$/, ""),
@@ -91,14 +84,6 @@ const currentPage = page.currentPage;
 const totalPages = page.lastPage;
 
 const languageBadges = (author.activeLanguages || []).map((language) => String(language).toUpperCase());
-const masonicGroups = [
-  {title: "Ritos / sistemas", badges: author.primaryRites || []},
-  {title: "Craft", badges: author.craftBodies || []},
-  {title: "Cuerpos filosóficos", badges: author.philosophicalBodies || []},
-  {title: "Appendant bodies", badges: author.appendantBodies || []},
-  {title: "Distinciones", badges: author.honors || []},
-].filter((group) => group.badges.length > 0);
-const hasPublicMasonicProfile = author.showMasonicProfile !== false && masonicGroups.length > 0;
 const contacts = author.contacts || [];
 const getContactIcon = (icon = "", network = "") => {
   const value = `${icon} ${network}`.toLowerCase();
@@ -207,13 +192,6 @@ const getContactIcon = (icon = "", network = "") => {
             <h1 class="mb-6">{author.name}</h1>
 
             <div class="flex flex-wrap gap-x-6 gap-y-3 items-center">
-              {author.job && (
-                <p>
-                  <b class="mr-2">Perfil</b>
-                  <span>{author.job}</span>
-                </p>
-              )}
-
               {author.city && (
                 <p>
                   <b class="mr-2">Ciudad</b>
@@ -242,23 +220,6 @@ const getContactIcon = (icon = "", network = "") => {
             )
           }
 
-          {hasPublicMasonicProfile && (
-            <div class="my-10 grid gap-5 border-y py-6">
-              {masonicGroups.map((group) => (
-                <div class="grid gap-2 md:grid-cols-[170px_1fr] md:items-start">
-                  <p class="text-sm font-bold uppercase opacity-70">{group.title}</p>
-                  <div class="flex flex-wrap gap-2">
-                    {group.badges.map((badge) => (
-                      <span class="author-badge author-badge-masonic">{badge}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {author.masonicNotes && (
-                <p class="text-sm leading-relaxed opacity-80">{author.masonicNotes}</p>
-              )}
-            </div>
-          )}
 
           {author.bioText && (
             <div class="prose prose-lg max-w-none mt-10">
