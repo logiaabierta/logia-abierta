@@ -1,16 +1,16 @@
 :root {
-  --la-carbon: #161616;
-  --la-mahogany: #5d2618;
-  --la-amber: #d97736;
-  --la-brass: #b8975b;
-  --la-bone: #eae5d9;
+  --la-carbon: #141414;
+  --la-orange: #E66A24;
+  --la-white: #FFFFFF;
+  --la-gray: #F4F4F4;
+  --la-bone: var(--la-white);
   --la-bg: var(--la-carbon);
-  --la-surface: #1f1b18;
-  --la-surface-strong: #2b211b;
+  --la-surface: #1E1E1E;
+  --la-surface-strong: #292929;
   --la-text: var(--la-bone);
-  --la-muted: #c6b89f;
-  --la-border: color-mix(in oklab, var(--la-brass) 34%, transparent);
-  --la-accent: var(--la-amber);
+  --la-muted: #BDBDBD;
+  --la-border: #414141;
+  --la-accent: var(--la-orange);
 }
 
 * {
@@ -21,9 +21,7 @@ html,
 body {
   min-height: 100%;
   margin: 0;
-  background:
-    radial-gradient(circle at top left, color-mix(in oklab, var(--la-accent) 12%, transparent), transparent 34rem),
-    var(--la-bg);
+  background: var(--la-bg);
   color: var(--la-text);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -46,7 +44,7 @@ textarea {
   align-content: start;
   gap: 1rem;
   border-right: 1px solid var(--la-border);
-  background: color-mix(in oklab, var(--la-surface) 92%, transparent);
+  background: var(--la-surface);
   padding: 1.25rem;
   overflow-y: auto;
 }
@@ -76,7 +74,7 @@ textarea {
   align-items: center;
   gap: 0.35rem;
   border: 1px solid var(--la-border);
-  background: color-mix(in oklab, var(--la-brass) 12%, transparent);
+  background: var(--la-surface-strong);
   color: var(--la-bone);
   font-size: 0.68rem;
   font-weight: 900;
@@ -138,7 +136,7 @@ textarea {
 }
 
 .builder-sidebar-actions a {
-  background: color-mix(in oklab, var(--la-brass) 20%, transparent);
+  background: var(--la-surface-strong);
   color: var(--la-text);
 }
 
@@ -156,7 +154,7 @@ textarea {
 }
 
 .builder-status-error {
-  border-color: #d97736;
+  border-color: #E66A24;
   color: #ffd1b6;
 }
 
@@ -224,9 +222,7 @@ textarea {
   display: grid;
   min-height: 100vh;
   place-items: center;
-  background:
-    radial-gradient(circle at 18% 18%, color-mix(in oklab, var(--la-accent) 18%, transparent), transparent 34%),
-    var(--la-carbon);
+  background: var(--la-carbon);
   color: var(--la-text);
   padding: 1rem;
 }
@@ -236,7 +232,7 @@ textarea {
   width: min(100%, 520px);
   gap: 1rem;
   border: 1px solid var(--la-border);
-  background: color-mix(in oklab, var(--la-surface) 86%, transparent);
+  background: var(--la-surface);
   padding: clamp(1.25rem, 8vw, 2.5rem);
 }
 
@@ -276,8 +272,8 @@ textarea {
   justify-content: center;
   gap: 0.45rem;
   border: 1px solid var(--la-border);
-  background: var(--la-bone);
-  color: #161616;
+  background: var(--la-white);
+  color: var(--la-carbon);
   cursor: pointer;
   font: inherit;
   font-weight: 900;
@@ -302,9 +298,7 @@ textarea {
 .builder-hero,
 .builder-section {
   border-block: 1px solid var(--la-border);
-  background:
-    linear-gradient(135deg, color-mix(in oklab, var(--la-accent) 12%, transparent), transparent 42%),
-    var(--la-surface);
+  background: var(--la-surface);
   color: var(--la-text);
   margin: 0;
   padding: clamp(2rem, 4vw, 4rem);
@@ -381,7 +375,7 @@ textarea {
 }
 
 .builder-button-secondary {
-  background: color-mix(in oklab, var(--la-brass) 20%, transparent);
+  background: var(--la-surface-strong);
 }
 
 .builder-rich {

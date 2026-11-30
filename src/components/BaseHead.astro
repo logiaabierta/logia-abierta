@@ -61,7 +61,7 @@ const imagePath =
   typeof image === "string"
     ? r2Asset(image)
     : image === FallbackImage
-      ? r2Asset("/src/assets/og-1200x630.jpg")
+      ? image.src
       : image.src;
 const ogImage = new URL(imagePath, site);
 const ogImageAlt = imageAlt || title;
@@ -87,7 +87,7 @@ const baseSchema = [
     "@id": `${SITE_URL}/#organization`,
     name: SITE_TITLE,
     url: SITE_URL,
-    logo: r2Asset("/favicon/web-app-manifest-512x512.png"),
+    logo: new URL("/favicon/app-icon-512x512.png", site).toString(),
     knowsAbout: SITE_TOPICS,
     sameAs: [],
   },
@@ -140,8 +140,11 @@ const jsonLd = {
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href={r2Asset("/favicon.svg")} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
 <link rel="manifest" href="/favicon/site.webmanifest" />
@@ -159,7 +162,7 @@ const jsonLd = {
 <meta name="author" content={author} />
 <meta name="keywords" content={[...SITE_KEYWORDS, ...tags].join(", ")} />
 <meta name="google-site-verification" content="h6VGYxhEOhOmuMFzCG5fdwriq92ruFSrs7Me4a-usXs" />
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
 <Font cssVariable="--font-atkinson" preload />

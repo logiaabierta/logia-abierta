@@ -11,6 +11,7 @@ export async function GET(context) {
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
 		site: context.site,
+		customData: `<language>es</language><image><url>${new URL('/brand/rss-channel-image-144x144.png', context.site)}</url><title>${SITE_TITLE}</title><link>${context.site}</link></image>`,
 		items: posts.map((post) => ({
 			title: post.data.title,
 			description: post.data.description,

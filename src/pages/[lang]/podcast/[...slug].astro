@@ -99,7 +99,7 @@ const socials = [
           class="btn btn-link text-inherit uppercase no-underline group p-0"
         >
           <Icon name="lucide:arrow-left" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
-          Go Back
+          Volver
         </a>
 
         <p class="font-semibold text-3xl uppercase">PODCAST</p>
@@ -184,17 +184,17 @@ const socials = [
 
           <div class="mt-5 grid gap-4">
             <div class="grid grid-cols-[1fr_auto] gap-2">
-              <b>Date</b>
+              <b>Fecha</b>
               <span>{formatDate(podcast._createdAt)}</span>
             </div>
 
             <div class="grid grid-cols-[1fr_auto] gap-2">
-              <b>Duration</b>
+              <b>Duración</b>
               <span>{podcast?.duration}</span>
             </div>
 
             <div class="grid grid-cols-[1fr_auto] gap-2">
-              <b>Share</b>
+              <b>Compartir</b>
 
               <nav class="flex items-center gap-3 flex-wrap">
                 {
@@ -242,13 +242,13 @@ const socials = [
         <div class="container">
           <div class="border-t pt-10">
             <div class="flex flex-wrap gap-4 justify-between items-center">
-              <h2 class="uppercase">Latest Episodes</h2>
+              <h2 class="uppercase">Últimos episodios</h2>
 
               <a
                 href={`/${locale}/podcast`}
                 class="btn btn-link text-inherit uppercase no-underline group p-0"
               >
-                All Episodes
+                Todos los episodios
                 <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
               </a>
             </div>

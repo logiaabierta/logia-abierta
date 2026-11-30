@@ -52,7 +52,7 @@ const essays = (await getCollection("essays"))
               <div class="p-6">
               <div class="flex flex-wrap gap-2 mb-4">
                 <span class="badge badge-neutral uppercase">MDX</span>
-                {entry.data.featured && <span class="badge badge-outline uppercase">Featured</span>}
+                {entry.data.featured && <span class="badge badge-outline uppercase">Destacado</span>}
               </div>
               <a href={`/${locale}/ensayos/${entry.id.replace(/\.(md|mdx)$/, "")}`}>
                 <h2 class="h3 hover:underline">{entry.data.title}</h2>

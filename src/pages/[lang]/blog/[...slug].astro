@@ -182,9 +182,9 @@ const socials = [
         <a
           href={`/${locale}/blog`}
           class="btn btn-link text-inherit uppercase no-underline group p-0"
-          ><Icon name="lucide:arrow-left" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" /> Go Back
+          ><Icon name="lucide:arrow-left" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" /> Volver
         </a>
-        <p class="font-semibold text-3xl uppercase">Magazine</p>
+        <p class="font-semibold text-3xl uppercase">Revista</p>
       </div>
     </div>
   </section>
@@ -192,7 +192,7 @@ const socials = [
     <div class="container">
       <div class="article-hero mx-auto max-w-5xl" data-motion-reveal>
         <div class="flex flex-wrap gap-2 mb-6">
-          {post.featured && <span class="badge badge-neutral uppercase">Featured</span>}
+          {post.featured && <span class="badge badge-neutral uppercase">Destacado</span>}
           {primaryCategory && <span class="badge badge-outline uppercase">{primaryCategory.title}</span>}
         </div>
         <h1>{post.title}</h1>
@@ -219,7 +219,7 @@ const socials = [
 
         {
           categories.length > 0 && (
-            <nav class="article-tags mt-5" aria-label="Article tags">
+            <nav class="article-tags mt-5" aria-label="Etiquetas del artículo">
               {categories.map((category) => (
                 <a href={`/${locale}/blog/${category.slug}`}>{category.title}</a>
               ))}
@@ -253,7 +253,7 @@ const socials = [
           {
             faqItems.length > 0 && (
               <section class="article-faq mt-12" id="faq">
-                <h2>FAQs</h2>
+                <h2>Preguntas frecuentes</h2>
                 <div class="grid gap-4 mt-6">
                   {faqItems.map((item, index) => (
                     <details class="article-faq-item" open={index === 0}>
@@ -276,12 +276,12 @@ const socials = [
                   data-toc-toggle
                   aria-expanded="false"
                   aria-controls="article-toc-panel"
-                  aria-label="Open article navigation"
+                  aria-label="Abrir navegación del artículo"
                 >
                   <Icon name="lucide:list" aria-hidden="true" class="size-4" />
                 </button>
-                <nav id="article-toc-panel" aria-label="On this page" data-toc-panel>
-                  <p>On This Page</p>
+                <nav id="article-toc-panel" aria-label="En esta página" data-toc-panel>
+                  <p>En esta página</p>
                   <ol>
                     {tableOfContents.map((item) => (
                       <li class={`toc-level-${item.level}`}>
@@ -295,7 +295,7 @@ const socials = [
           }
 
           <div class="article-share">
-            <b>Share</b>
+            <b>Compartir</b>
             <nav class="flex items-center gap-3 flex-wrap">
               {
                 socials.map((icon) => (
@@ -323,12 +323,12 @@ const socials = [
         <div class="container">
           <div class="border-t pt-10">
             <div class="flex flex-wrap gap-4 justify-between items-center">
-              <h2 class="uppercase">Latest Posts</h2>
+              <h2 class="uppercase">Últimas publicaciones</h2>
               <a
                 href={`/${locale}/blog`}
                 class="btn btn-link text-inherit uppercase no-underline group p-0"
               >
-                See all
+                Ver todas
                 <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
               </a>
             </div>

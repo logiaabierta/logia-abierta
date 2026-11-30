@@ -3,4 +3,7 @@ import { SITE_TITLE } from "../consts";
 const locale = Astro.currentLocale;
 ---
 
-<a href={`/${locale}`} class="logo font-bold uppercase"> {SITE_TITLE} </a>
+<a href={`/${locale}`} class="logo" aria-label={SITE_TITLE}>
+  <img class="logo-light" src="/brand/header-light.svg" width="760" height="148" alt={SITE_TITLE} />
+  <img class="logo-dark" src="/brand/header-dark.svg" width="760" height="148" alt="" aria-hidden="true" />
+</a>

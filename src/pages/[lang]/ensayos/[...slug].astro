@@ -160,7 +160,7 @@ if (entry.data.faqs?.length) {
         <div class="mx-auto max-w-4xl" data-motion-reveal>
           <div class="flex flex-wrap gap-2 mb-6">
             <span class="badge badge-neutral uppercase">MDX</span>
-            {entry.data.featured && <span class="badge badge-outline uppercase">Featured</span>}
+            {entry.data.featured && <span class="badge badge-outline uppercase">Destacado</span>}
           </div>
           <h1>{entry.data.title}</h1>
           <p class="mt-6 text-lg md:text-xl font-semibold">{entry.data.description}</p>
@@ -171,7 +171,7 @@ if (entry.data.faqs?.length) {
           </div>
           {
             tags.length > 0 && (
-              <nav class="article-tags mt-5" aria-label="Essay tags">
+              <nav class="article-tags mt-5" aria-label="Etiquetas del artículo">
                 {tags.map((tag) => (
                   <span>{tag}</span>
                 ))}
@@ -225,12 +225,12 @@ if (entry.data.faqs?.length) {
                     data-toc-toggle
                     aria-expanded="false"
                     aria-controls="article-toc-panel"
-                    aria-label="Open article navigation"
+                    aria-label="Abrir navegación del artículo"
                   >
                     <Icon name="lucide:list" aria-hidden="true" class="size-4" />
                   </button>
-                  <nav id="article-toc-panel" aria-label="On this page" data-toc-panel>
-                    <p>On This Page</p>
+                  <nav id="article-toc-panel" aria-label="En esta página" data-toc-panel>
+                    <p>En esta página</p>
                     <ol>
                       {tableOfContents.map((item) => (
                         <li class={`toc-level-${item.level}`}>

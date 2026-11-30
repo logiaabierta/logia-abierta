@@ -36,7 +36,7 @@ const embedUrl = video.youtubeUrl?.includes("watch?v=")
     <div class="container">
       <a href={`/${locale}/videos`} class="btn btn-link text-inherit uppercase no-underline group p-0">
         <Icon name="lucide:arrow-left" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
-        Go Back
+        Volver
       </a>
     </div>
   </section>
@@ -56,8 +56,8 @@ const embedUrl = video.youtubeUrl?.includes("watch?v=")
       ) : null}
 
       <div class="flex flex-wrap gap-x-6 gap-y-3 border-y py-5 my-8">
-        <p><b class="mr-2">Date</b>{formatDate(video.pubDate)}</p>
-        {video.duration ? <p><b class="mr-2">Duration</b>{video.duration} Min</p> : null}
+        <p><b class="mr-2">Fecha</b>{formatDate(video.pubDate)}</p>
+        {video.duration ? <p><b class="mr-2">Duración</b>{video.duration} min</p> : null}
         {video.videoType ? <p><b class="mr-2">Type</b>{video.videoType}</p> : null}
       </div>
 

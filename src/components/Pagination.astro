@@ -11,13 +11,13 @@ const { totalPages, page } = Astro.props;
         href={page.url.prev}
         class="pagination-btn flex gap-2 items-center btn"
       >
-        <Icon name="lucide:arrow-left" aria-hidden="true" class="size-4" /> Previous
+        <Icon name="lucide:arrow-left" aria-hidden="true" class="size-4" /> Anterior
       </a>
     )
   }
 
   <span class="pagination-current">
-    Page {page.currentPage} of {totalPages}
+    Página {page.currentPage} de {totalPages}
   </span>
 
   {
@@ -26,7 +26,7 @@ const { totalPages, page } = Astro.props;
         href={page.url.next}
         class="pagination-btn flex gap-2 items-center btn"
       >
-        Next <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4" />
+        Siguiente <Icon name="lucide:arrow-right" aria-hidden="true" class="size-4" />
       </a>
     )
   }
