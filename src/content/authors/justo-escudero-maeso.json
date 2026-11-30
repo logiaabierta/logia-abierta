@@ -4,8 +4,10 @@
   "internalIdentity": "Josue Sumo Sacerdote",
   "realName": "Henry Hernandez",
   "archetype": "josue-sumo-sacerdote",
-  "bio": "Firma editorial seudónima dedicada a la ética, la tradición iniciática y el estudio de sus símbolos.",
-  "languages": [],
+  "bio": "Firma editorial dedicada a la ética, la tradición iniciática y el estudio de sus símbolos.",
+  "languages": [
+    "es"
+  ],
   "rites": [
     "RAPM",
     "RAPMM",

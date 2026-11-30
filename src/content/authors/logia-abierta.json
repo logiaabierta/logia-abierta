@@ -4,7 +4,9 @@
   "internalIdentity": "Equipo editorial",
   "archetype": "otro",
   "bio": "Equipo editorial de Logia Abierta.",
-  "languages": [],
+  "languages": [
+    "es"
+  ],
   "rites": [
     "RAPM",
     "RAPMM",
