@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import AuthorCard from "../components/AuthorCard.astro";
 import { getCollection } from "astro:content";
 import { homeT } from "../i18n/home";
+import { publicAuthorBio } from "../utils/rites";
 
 const locale = Astro.currentLocale;
 const t = homeT(locale);
@@ -12,8 +13,9 @@ const authors = (await getCollection("authors"))
   .map((author) => ({
     name: author.data.publicName,
     activeLanguages: author.data.languages,
+    rites: author.data.rites,
     city: [author.data.city, author.data.country].filter(Boolean).join(", "),
-    description: author.data.bio,
+    description: publicAuthorBio(author.data.bio, author.data.rites),
     slug: author.id.replace(/\.json$/, ""),
     image: author.data.avatarImage?.src || author.data.avatarUrl,
     imageAlt: author.data.avatarImage?.alt || author.data.avatarAlt,

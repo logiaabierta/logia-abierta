@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Base.astro";
+import { LOCALES } from "../../i18n";
+
+export const getStaticPaths = () =>
+  Object.keys(LOCALES).map((lang) => ({
+    params: { lang },
+  }));
+
+const locale = Astro.params.lang;
+---
+
+<Layout
+  title="Sobre nosotros"
+  description="Conoce el propósito, el equipo editorial y los principios de publicación de Logia Abierta."
+>
+  <section class="section">
+    <div class="container">
+      <div class="mx-auto max-w-5xl">
+        <p class="text-sm font-bold uppercase tracking-wider">Logia Abierta</p>
+        <h1 class="mt-4">Sobre nosotros</h1>
+        <p class="mt-8 max-w-3xl text-xl font-semibold leading-relaxed">
+          Logia Abierta es un proyecto editorial independiente dedicado a la divulgación de
+          historia, simbolismo, filosofía y cultura masónica en un lenguaje claro y accesible.
+        </p>
+
+        <div class="mt-16 grid gap-12 border-t pt-12 md:grid-cols-2">
+          <section>
+            <h2 class="h3">Qué publicamos</h2>
+            <p class="mt-4 leading-relaxed">
+              Publicamos artículos, ensayos, audio, video y conversaciones que conectan las
+              tradiciones iniciáticas con preguntas contemporáneas sobre ética, comunidad,
+              conocimiento y trabajo interior.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="h3">Cómo trabajamos</h2>
+            <p class="mt-4 leading-relaxed">
+              Cada firma conserva su propia voz y sus áreas de estudio. Procuramos distinguir
+              entre historia documentada, interpretación simbólica y tradición, y enlazamos
+              fuentes cuando están disponibles.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="h3">Nuestro equipo</h2>
+            <p class="mt-4 leading-relaxed">
+              El equipo está formado por Teo Faro Page, Justo Escudero Maeso, Pablo Briceno
+              Periz y la firma institucional Logia Abierta.
+            </p>
+            <a
+              href={`/${locale}/authors`}
+              class="btn btn-link mt-5 p-0 text-inherit uppercase no-underline hover:underline"
+            >
+              Conocer a los autores →
+            </a>
+          </section>
+
+          <section>
+            <h2 class="h3">Alcance editorial</h2>
+            <p class="mt-4 leading-relaxed">
+              Logia Abierta no sustituye a una obediencia, logia o cuerpo masónico ni habla en
+              nombre de ellos. Su contenido tiene fines editoriales, culturales y educativos.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

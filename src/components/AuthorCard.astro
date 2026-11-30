@@ -9,6 +9,7 @@ const {
   imageAlt,
   description,
   activeLanguages = [],
+  rites = [],
 } = Astro.props;
 const locale = Astro.currentLocale;
 const t = homeT(locale);
@@ -53,6 +54,11 @@ const languageBadges = (activeLanguages || []).map((language) => String(language
       {languageBadges.length > 0 && (
         <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2">
           {languageBadges.map((badge) => <span class="author-badge">{badge}</span>)}
+        </div>
+      )}
+      {rites.length > 0 && (
+        <div class="mt-3 flex flex-wrap justify-center lg:justify-start gap-2">
+          {rites.map((rite) => <span class="author-badge author-badge-masonic">{rite}</span>)}
         </div>
       )}
     </div>

@@ -6,6 +6,7 @@ import Pagination from "../../../../components/Pagination.astro";
 import { getCollection } from "astro:content";
 
 import { LOCALES } from "../../../../i18n";
+import { publicAuthorBio, riteLabel } from "../../../../utils/rites";
 
 export async function getStaticPaths({ paginate }) {
   const paths = [];
@@ -15,11 +16,12 @@ export async function getStaticPaths({ paginate }) {
       .filter((entry) => (entry.data.languages || ["es"]).includes(lang))
       .map((entry) => {
         const name = entry.data.publicName;
-        const description = entry.data.bio || `Perfil editorial de ${name} en Logia Abierta.`;
+        const description = publicAuthorBio(entry.data.bio, entry.data.rites);
 
         return {
           name,
           activeLanguages: entry.data.languages,
+          rites: entry.data.rites,
           personalWebsite: entry.data.website,
           publicEmail: "",
           contacts: [
@@ -28,10 +30,10 @@ export async function getStaticPaths({ paginate }) {
             entry.data.substack && { network: "Substack", link: entry.data.substack, icon: "substack" },
           ].filter(Boolean),
           description,
-          shortBio: entry.data.bio,
+          shortBio: description,
           city: entry.data.city || "",
           country: entry.data.country,
-          bioText: entry.data.bio,
+          bioText: "",
           masonicNotes: "",
           slug: entry.id.replace(/\.json$/, ""),
           image: entry.data.avatarImage?.src || entry.data.avatarUrl,
@@ -96,6 +98,10 @@ const currentPage = page.currentPage;
 const totalPages = page.lastPage;
 
 const languageBadges = (author.activeLanguages || []).map((language) => String(language).toUpperCase());
+const riteBadges = (author.rites || []).map((rite) => ({
+  code: rite,
+  label: riteLabel(rite),
+}));
 const contacts = author.contacts || [];
 const getContactIcon = (icon = "", network = "") => {
   const value = `${icon} ${network}`.toLowerCase();
@@ -222,6 +228,22 @@ const getContactIcon = (icon = "", network = "") => {
             {languageBadges.length > 0 && (
               <div class="mt-6 flex flex-wrap gap-2">
                 {languageBadges.map((badge) => <span class="author-badge">{badge}</span>)}
+              </div>
+            )}
+
+            {riteBadges.length > 0 && (
+              <div class="mt-8">
+                <p class="mb-3 text-sm font-bold uppercase opacity-70">Ritos y sistemas</p>
+                <div class="flex flex-wrap gap-2">
+                  {riteBadges.map((rite) => (
+                    <span class="author-badge author-badge-masonic" title={rite.label}>
+                      {rite.code}
+                    </span>
+                  ))}
+                </div>
+                <ul class="mt-5 grid gap-2 text-sm opacity-80">
+                  {riteBadges.map((rite) => <li>{rite.label}</li>)}
+                </ul>
               </div>
             )}
           </div>

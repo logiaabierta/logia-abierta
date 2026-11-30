@@ -4,6 +4,7 @@ import Hero from "../../../components/Hero.astro";
 import AuthorCardRow from "../../../components/AuthorCardRow.astro";
 
 import { LOCALES } from "../../../i18n";
+import { publicAuthorBio } from "../../../utils/rites";
 import justoEscuderoMaeso from "../../../content/authors/justo-escudero-maeso.json";
 import logiaAbierta from "../../../content/authors/logia-abierta.json";
 import pabloBricenoPeriz from "../../../content/authors/pablo-briceno-periz.json";
@@ -26,9 +27,10 @@ export async function getStaticPaths() {
         return {
           name,
           activeLanguages: author.data.languages,
+          rites: author.data.rites,
           city: author.data.city || "",
           country: author.data.country,
-          description: author.data.bio || `Perfil editorial de ${name} en Logia Abierta.`,
+          description: publicAuthorBio(author.data.bio, author.data.rites),
           slug: author.id,
           image: author.data.avatarImage?.src || author.data.avatarUrl,
           imageAlt: author.data.avatarImage?.alt || author.data.avatarAlt || name,
