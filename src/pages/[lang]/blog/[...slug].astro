@@ -255,8 +255,8 @@ const socials = [
               <section class="article-faq mt-12" id="faq">
                 <h2>FAQs</h2>
                 <div class="grid gap-4 mt-6">
-                  {faqItems.map((item) => (
-                    <details class="article-faq-item">
+                  {faqItems.map((item, index) => (
+                    <details class="article-faq-item" open={index === 0}>
                       <summary>{item.question}</summary>
                       <p>{item.answer}</p>
                     </details>

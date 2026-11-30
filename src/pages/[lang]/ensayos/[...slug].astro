@@ -5,10 +5,12 @@ import Layout from "../../../layouts/Base.astro";
 import ImpressDeck from "../../../components/mdx/ImpressDeck.astro";
 import ImpressStep from "../../../components/mdx/ImpressStep.astro";
 import Mermaid from "../../../components/mdx/Mermaid.astro";
+import AuthorCardRow from "../../../components/AuthorCardRow.astro";
 import { SITE_TITLE, SITE_URL } from "../../../consts";
 import { formatDate } from "../../../utils/dateFormatter";
 import { LOCALES } from "../../../i18n";
 import { homeT, dateLocale } from "../../../i18n/home";
+import { publicAuthorBio } from "../../../utils/rites";
 
 export async function getStaticPaths() {
   const entries = await getCollection("essays");
@@ -46,6 +48,24 @@ const authorNames = {
 const authorSlug = entry.data.author || "logia-abierta";
 const authorName = authorNames[authorSlug] || authorSlug;
 const heroImageUrl = entry.data.heroImage?.src || entry.data.heroImageUrl;
+const authorEntry = (await getCollection("authors")).find(
+  (author) => author.id.replace(/\.json$/, "") === authorSlug,
+);
+const authorCard = authorEntry
+  ? {
+      name: authorEntry.data.publicName,
+      activeLanguages: authorEntry.data.languages,
+      rites: authorEntry.data.rites,
+      city: authorEntry.data.city || "",
+      description: publicAuthorBio(authorEntry.data.bio, authorEntry.data.rites),
+      slug: authorSlug,
+      image: authorEntry.data.avatarImage?.src || authorEntry.data.avatarUrl,
+      imageAlt:
+        authorEntry.data.avatarImage?.alt ||
+        authorEntry.data.avatarAlt ||
+        authorEntry.data.publicName,
+    }
+  : null;
 const tableOfContents = headings
   .filter((heading) => heading.depth >= 2 && heading.depth <= 6)
   .map((heading) => ({
@@ -178,6 +198,21 @@ if (entry.data.faqs?.length) {
         >
           <div class="post max-w-3xl" data-motion-reveal>
             <Content components={{ Mermaid, ImpressDeck, ImpressStep }} />
+            {
+              entry.data.faqs?.length > 0 && (
+                <section class="article-faq mt-12" id="preguntas-frecuentes">
+                  <h2>Preguntas frecuentes</h2>
+                  <div class="grid gap-4 mt-6">
+                    {entry.data.faqs.map((item, index) => (
+                      <details class="article-faq-item" open={index === 0}>
+                        <summary>{item.question}</summary>
+                        <p>{item.answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              )
+            }
           </div>
 
           <aside class="article-toc mdx-floating-toc">
@@ -209,6 +244,15 @@ if (entry.data.faqs?.length) {
             }
           </aside>
         </div>
+
+        {
+          authorCard && (
+            <section class="mx-auto mt-16 max-w-6xl border-t pt-10">
+              <h2 class="mb-10 uppercase">Sobre el autor</h2>
+              <AuthorCardRow {...authorCard} />
+            </section>
+          )
+        }
       </article>
     </div>
   </section>
