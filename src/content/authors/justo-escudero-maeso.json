@@ -4,18 +4,25 @@
   "internalIdentity": "Josue Sumo Sacerdote",
   "realName": "Henry Hernandez",
   "archetype": "josue-sumo-sacerdote",
+  "bio": "Firma editorial seudónima dedicada a la ética, la tradición iniciática y el estudio de sus símbolos.",
   "languages": [
     "es"
   ],
-  "rites": [],
+  "rites": [
+    "PM",
+    "RAPM",
+    "RAPMM",
+    "RER",
+    "HRAJ",
+    "REAA"
+  ],
   "country": "DO",
   "avatarImage": {
     "src": "https://logiaabierta.com/images/authors/justo-escudero-maeso.webp",
     "alt": "Retrato ilustrativo de la firma editorial Justo Escudero Maeso",
-    "width": 600,
-    "height": 600
+    "height": 600,
+    "width": 600
   },
-  "bio": "Firma editorial dedicada a la ética, la tradición iniciática y el estudio de sus símbolos.",
   "avatarUrl": "https://logiaabierta.com/images/authors/justo-escudero-maeso.webp",
   "avatarAlt": "Retrato ilustrativo de la firma editorial Justo Escudero Maeso"
 }
