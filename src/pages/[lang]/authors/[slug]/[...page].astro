@@ -40,15 +40,27 @@ export async function getStaticPaths({ paginate }) {
       });
 
     for (const author of authors) {
-      const posts = (await getCollection("blog"))
+      const blogPosts = (await getCollection("blog"))
         .filter((post) => post.data.status === "published" && post.data.lang === lang && post.data.author === author.slug)
         .map((post) => ({
           title: post.data.title,
           duration: post.data.readingMinutes || 5,
           _createdAt: post.data.pubDate,
           slug: post.id.replace(/\.(md|mdx)$/, ""),
+          section: "blog",
           image: post.data.thumbnailUrl || post.data.heroImageUrl,
         }))
+      const essays = (await getCollection("essays"))
+        .filter((post) => post.data.lang === lang && post.data.author === author.slug)
+        .map((post) => ({
+          title: post.data.title,
+          duration: 5,
+          _createdAt: post.data.pubDate,
+          slug: post.id.replace(/\.(md|mdx)$/, ""),
+          section: "ensayos",
+          image: post.data.heroImageUrl || post.data.heroImage?.src,
+        }));
+      const posts = [...blogPosts, ...essays]
         .sort((a, b) => new Date(b._createdAt).getTime() - new Date(a._createdAt).getTime());
 
       const paginated = paginate(posts, {

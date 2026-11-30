@@ -9,6 +9,13 @@
   ],
   "rites": [],
   "country": "DO",
-  "avatarImage": {},
-  "bio": "Autor de Logia Abierta."
+  "avatarImage": {
+    "src": "https://logiaabierta.com/images/authors/teo-faro-page.webp",
+    "alt": "Retrato ilustrativo de la firma editorial Teo Faro Page",
+    "width": 600,
+    "height": 600
+  },
+  "bio": "Firma editorial seudónima dedicada al simbolismo, la filosofía práctica y la reflexión sobre el trabajo interior.",
+  "avatarUrl": "https://logiaabierta.com/images/authors/teo-faro-page.webp",
+  "avatarAlt": "Retrato ilustrativo de la firma editorial Teo Faro Page"
 }

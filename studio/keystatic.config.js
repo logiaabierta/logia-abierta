@@ -136,14 +136,38 @@ export default config({
           slug: { label: 'URL' },
         }),
         description: fields.text({ label: 'Descripción SEO', validation: { isRequired: true, length: { min: 10, max: 250 } }, multiline: true }),
+        metaTitle: fields.text({ label: 'Título SEO', validation: { length: { max: 70 } } }),
+        metaDescription: fields.text({ label: 'Meta descripción', validation: { length: { max: 180 } }, multiline: true }),
         lang: fields.select({ label: 'Idioma', options: languageOptions, defaultValue: 'es' }),
         pubDate: fields.date({ label: 'Fecha de publicación' }),
         updatedDate: fields.date({ label: 'Fecha de actualización' }),
         author: fields.relationship({ label: 'Autor', collection: 'authors' }),
+        category: fields.text({ label: 'Categoría' }),
+        pillar: fields.text({ label: 'Pilar editorial' }),
         tags: fields.multiRelationship({ label: 'Tags', collection: 'tags' }),
         featured: fields.checkbox({ label: 'Featured' }),
         heroImageUrl: fields.url({ label: 'Imagen en R2' }),
         heroImageAlt: fields.text({ label: 'Alt text', validation: { length: { max: 160 } } }),
+        imageCredit: fields.text({ label: 'Crédito de imagen' }),
+        readingTime: fields.text({ label: 'Tiempo de lectura' }),
+        faqs: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Pregunta', validation: { isRequired: true } }),
+            answer: fields.text({ label: 'Respuesta', validation: { isRequired: true }, multiline: true }),
+          }),
+          { label: 'Preguntas frecuentes', itemLabel: (props) => props.value.question || 'Pregunta' },
+        ),
+        relatedSlugs: fields.array(fields.text({ label: 'Slug relacionado' }), {
+          label: 'Artículos relacionados',
+          itemLabel: (props) => props.value || 'Artículo',
+        }),
+        sources: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Fuente', validation: { isRequired: true } }),
+            url: fields.url({ label: 'URL' }),
+          }),
+          { label: 'Fuentes', itemLabel: (props) => props.value.title || 'Fuente' },
+        ),
         content: fields.mdx({
           label: 'Contenido MDX',
           description: 'MDX con soporte para componentes (Mermaid, Impress.js, etc.).',

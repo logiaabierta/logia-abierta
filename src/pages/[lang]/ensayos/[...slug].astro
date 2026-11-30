@@ -1,6 +1,5 @@
 ---
 import { getCollection, render } from "astro:content";
-import Image from "astro/components/Image.astro";
 import { Icon } from "astro-icon/components";
 import Layout from "../../../layouts/Base.astro";
 import ImpressDeck from "../../../components/mdx/ImpressDeck.astro";
@@ -38,6 +37,15 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const canonicalUrl = new URL(`/${locale}/ensayos/${entry.id.replace(/\.(md|mdx)$/, "")}`, SITE_URL).toString();
 const tags = entry.data.tags || [];
+const authorNames = {
+  "teo-faro-page": "Teo Faro Page",
+  "justo-escudero-maeso": "Justo Escudero Maeso",
+  "pablo-briceno-periz": "Pablo Briceno Periz",
+  "logia-abierta": "Logia Abierta",
+};
+const authorSlug = entry.data.author || "logia-abierta";
+const authorName = authorNames[authorSlug] || authorSlug;
+const heroImageUrl = entry.data.heroImage?.src || entry.data.heroImageUrl;
 const tableOfContents = headings
   .filter((heading) => heading.depth >= 2 && heading.depth <= 6)
   .map((heading) => ({
@@ -45,7 +53,7 @@ const tableOfContents = headings
     text: heading.text,
     level: heading.depth,
   }));
-const articleSchema = [
+const articleSchema: any[] = [
   {
     "@type": "Article",
     "@id": `${canonicalUrl}#article`,
@@ -54,9 +62,11 @@ const articleSchema = [
     datePublished: entry.data.pubDate.toISOString(),
     dateModified: (entry.data.updatedDate || entry.data.pubDate).toISOString(),
     author: {
-      "@type": "Person",
-      name: entry.data.author,
+      "@type": authorSlug === "logia-abierta" ? "Organization" : "Person",
+      name: authorName,
+      url: new URL(`/${locale}/authors/${authorSlug}`, SITE_URL).toString(),
     },
+    image: heroImageUrl,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -97,16 +107,30 @@ const articleSchema = [
     ],
   },
 ];
+if (entry.data.faqs?.length) {
+  articleSchema.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: entry.data.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  });
+}
 ---
 
 <Layout
-  title={entry.data.title}
-  description={entry.data.description}
-  image={entry.data.heroImage}
+  title={entry.data.metaTitle || entry.data.title}
+  description={entry.data.metaDescription || entry.data.description}
+  image={heroImageUrl}
   type="article"
   publishedTime={entry.data.pubDate.toISOString()}
   modifiedTime={(entry.data.updatedDate || entry.data.pubDate).toISOString()}
-  author={entry.data.author}
+  author={authorName}
   tags={tags}
   schema={articleSchema}
 >
@@ -121,7 +145,7 @@ const articleSchema = [
           <h1>{entry.data.title}</h1>
           <p class="mt-6 text-lg md:text-xl font-semibold">{entry.data.description}</p>
           <div class="article-meta mt-8">
-            <span>{entry.data.author || SITE_TITLE}</span>
+            <a href={`/${locale}/authors/${authorSlug}`} class="hover:underline">{authorName}</a>
             <span>{formatDate(entry.data.pubDate, dateLocale(locale))}</span>
             <span>MDX</span>
           </div>
@@ -135,14 +159,15 @@ const articleSchema = [
             )
           }
           {
-            entry.data.heroImage && (
-              <Image
-                src={entry.data.heroImage}
-                alt={entry.data.title}
+            heroImageUrl && (
+              <img
+                src={heroImageUrl}
+                alt={entry.data.heroImageAlt || entry.data.title}
                 width="1200"
-                height="630"
-                format="webp"
-                class="mt-10 aspect-[1200/630] w-full object-cover"
+                height="675"
+                loading="eager"
+                decoding="async"
+                class="mt-10 aspect-video w-full object-cover"
               />
             )
           }

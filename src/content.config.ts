@@ -10,6 +10,8 @@ const blog = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
+			metaTitle: z.string().optional(),
+			metaDescription: z.string().optional(),
 			lang: z.string().default('es'),
 			status: z.enum(['draft', 'published']).default('published'),
 			excerpt: z.string().optional(),
@@ -51,11 +53,18 @@ const essays = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			author: z.string().default('Logia Abierta'),
+			category: z.string().optional(),
+			pillar: z.string().optional(),
 			tags: z.array(z.string()).default([]),
 			featured: z.boolean().default(false),
 			heroImage: z.optional(image()),
 			heroImageUrl: z.string().url().optional(),
 			heroImageAlt: z.string().optional(),
+			imageCredit: z.string().optional(),
+			readingTime: z.string().optional(),
+			faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+			relatedSlugs: z.array(z.string()).default([]),
+			sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
 		}),
 });
 

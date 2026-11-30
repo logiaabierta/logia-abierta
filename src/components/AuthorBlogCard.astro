@@ -1,5 +1,5 @@
 ---
-const { slug, image, title, _createdAt, duration } = Astro.props;
+const { slug, section = "blog", image, title, _createdAt, duration } = Astro.props;
 import { formatDate } from "../utils/dateFormatter";
 const locale = Astro.currentLocale;
 
@@ -9,7 +9,7 @@ const locale = Astro.currentLocale;
   class="border lg:even:border-l-0 even:border-y-0 lg:even:border-y last-of-type:border-b lg:nth-[4n+3]:border-t-0 lg:nth-[4n+4]:border-t-0 p-4 lg:p-10"
 >
   <a
-    href={`/${locale}/blog/${slug}`}
+    href={`/${locale}/${section}/${slug}`}
     class="grid lg:text-left grid-cols-[150px_1fr] gap-4 md:gap-x-10 gap-y-4 items-center"
   >
     {
