@@ -4,18 +4,23 @@
   "internalIdentity": "Zorobabel Principe de Jerusalen",
   "realName": "Miguel Carrasco",
   "archetype": "zorobabel-principe",
+  "bio": "Firma editorial seudónima dedicada a la historia de las tradiciones iniciáticas y sus vínculos con la vida comunitaria.",
   "languages": [
     "es"
   ],
-  "rites": [],
+  "rites": [
+    "RAPM",
+    "RAPMM",
+    "RN",
+    "RER"
+  ],
   "country": "DO",
   "avatarImage": {
     "src": "https://logiaabierta.com/images/authors/pablo-briceno-periz.webp",
     "alt": "Retrato ilustrativo de la firma editorial Pablo Briceno Periz",
-    "width": 600,
-    "height": 600
+    "height": 600,
+    "width": 600
   },
-  "bio": "Firma editorial seudónima dedicada a la historia de las tradiciones iniciáticas y sus vínculos con la vida comunitaria.",
   "avatarUrl": "https://logiaabierta.com/images/authors/pablo-briceno-periz.webp",
   "avatarAlt": "Retrato ilustrativo de la firma editorial Pablo Briceno Periz"
 }
