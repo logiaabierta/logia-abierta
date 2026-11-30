@@ -139,10 +139,10 @@ const getContactIcon = (icon = "", network = "") => {
           class="btn btn-link text-inherit uppercase no-underline group p-0"
         >
           <Icon name="lucide:arrow-left" aria-hidden="true" class="size-4 transition group-hover:translate-x-1" />
-          Go Back
+          Volver
         </a>
 
-        <p class="font-semibold text-3xl uppercase">Author</p>
+        <p class="font-semibold text-3xl uppercase">Autor</p>
       </div>
     </div>
   </section>
@@ -269,7 +269,7 @@ const getContactIcon = (icon = "", network = "") => {
       <section class="section">
         <div class="container">
           <div class="border-t pt-10">
-            <h2 class="uppercase">Articles by {author.name}</h2>
+            <h2 class="uppercase">Artículos de {author.name}</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 mt-10">
               {posts.map((post) => (
                 <Card {...post} />
